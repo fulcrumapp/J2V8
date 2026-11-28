@@ -21,6 +21,34 @@ buildscript {
         classpath 'com.android.tools.build:gradle:8.13.0'
         classpath 'com.stanfy.spoon:spoon-gradle-plugin:1.2.2'
     }
+    // Keep patched versions on the build classpath without changing the published AAR dependencies.
+    configurations.classpath {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'io.netty') {
+                details.useVersion '4.1.137.Final'
+            } else if (details.requested.group == 'org.bouncycastle') {
+                details.useVersion '1.85'
+            } else if (details.requested.group == 'com.google.guava' && details.requested.name == 'guava') {
+                details.useVersion '33.7.2-jre'
+            } else if (details.requested.group == 'commons-collections' && details.requested.name == 'commons-collections') {
+                details.useVersion '3.2.2'
+            } else if (details.requested.group == 'org.codehaus.plexus' && details.requested.name == 'plexus-utils') {
+                details.useVersion '3.6.1'
+            } else if (details.requested.group == 'org.bitbucket.b_c' && details.requested.name == 'jose4j') {
+                details.useVersion '0.9.6'
+            } else if (details.requested.group == 'org.jdom' && details.requested.name == 'jdom2') {
+                details.useVersion '2.0.6.1'
+            } else if (details.requested.group == 'commons-beanutils' && details.requested.name == 'commons-beanutils') {
+                details.useVersion '1.11.0'
+            } else if (details.requested.group == 'xerces' && details.requested.name == 'xercesImpl') {
+                details.useVersion '2.12.2'
+            } else if (details.requested.group == 'org.apache.commons' && details.requested.name == 'commons-compress') {
+                details.useVersion '1.26.0'
+            } else if (details.requested.group == 'org.apache.commons' && details.requested.name == 'commons-lang3') {
+                details.useVersion '3.18.0'
+            }
+        }
+    }
 }
 
 apply plugin: 'com.android.library'
