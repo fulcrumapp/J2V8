@@ -20,6 +20,11 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:8.13.0'
         classpath 'com.stanfy.spoon:spoon-gradle-plugin:1.2.2'
+        classpath 'org.jacoco:org.jacoco.core:0.7.4.201502262128'
+    }
+    // Spoon's runner uses ExecFileLoader from JaCoCo core, but not the Maven plugin.
+    configurations.classpath {
+        exclude group: 'org.jacoco', module: 'jacoco-maven-plugin'
     }
     // Keep patched versions on the build classpath without changing the published AAR dependencies.
     configurations.classpath {
